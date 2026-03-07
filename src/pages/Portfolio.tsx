@@ -470,7 +470,7 @@ const BentoGrid = ({ settings }: { settings: any }) => {
                 <Zap size={20} />
               </div>
               <div>
-                <p className="text-6xl font-black tracking-tighter mb-2">3+</p>
+                <p className="text-6xl font-black tracking-tighter mb-2">1+ </p>
                 <p className="opacity-80 font-medium tracking-widest uppercase text-sm">Yillik tajriba</p>
               </div>
             </div>
@@ -759,9 +759,9 @@ const ProjectsSection = ({ settings }: { settings: any }) => {
 
 const TestimonialsSection = () => {
   const testimonials = [
-    { id: 1, name: 'Azizbek Rahimov', role: 'CEO, TechStart', text: 'Sanjarbek bilan ishlash juda oson kechdi. U bizning talablarimizni tez tushundi va ajoyib veb-ilova yaratib berdi.', rating: 5 },
-    { id: 2, name: 'Malika Karimova', role: 'Marketing Menejer', text: 'Dizayn va funksionallik uyg\'unligi ajoyib. Saytimizning konversiya darajasi sezilarli darajada oshdi.', rating: 5 },
-    { id: 3, name: 'Sardor Aliyev', role: 'Startup Asoschisi', text: 'O\'z ishining ustasi. Murakkab muammolarga oddiy va samarali yechimlar topa oladi. Tavsiya qilaman!', rating: 5 }
+    { id: 1, name: 'Mijoz', role: 'CEO, TechStart', text: 'Sanjarbek bilan ishlash juda oson kechdi. U bizning talablarimizni tez tushundi va ajoyib veb-ilova yaratib berdi.', rating: 5 },
+    { id: 2, name: 'Mijoz', role: 'Marketing Menejer', text: 'Dizayn va funksionallik uyg\'unligi ajoyib. Saytimizning konversiya darajasi sezilarli darajada oshdi.', rating: 5 },
+    { id: 3, name: 'Mijoz', role: 'Startup Asoschisi', text: 'O\'z ishining ustasi. Murakkab muammolarga oddiy va samarali yechimlar topa oladi. Tavsiya qilaman!', rating: 5 }
   ];
 
   return (
