@@ -209,16 +209,16 @@ export default function CVBuilder() {
       </header>
 
       <div className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-[calc(100vh-8rem)]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-auto lg:h-[calc(100vh-8rem)]">
           
           {/* Editor Form (Left Side) */}
-          <div className="bg-white dark:bg-[#1d1d1f] rounded-3xl p-6 md:p-8 shadow-sm border border-gray-200 dark:border-white/10 overflow-y-auto custom-scrollbar flex flex-col gap-10">
+          <div className="bg-white dark:bg-[#1d1d1f] rounded-3xl p-6 md:p-8 shadow-sm border border-gray-200 dark:border-white/10 overflow-y-auto custom-scrollbar flex flex-col gap-10 order-2 lg:order-1 h-auto lg:h-full">
             
             {/* Photo Upload */}
             <section>
               <h2 className="text-lg font-bold mb-4 flex items-center gap-2"><ImageIcon size={20} className="text-blue-500"/> Rasm</h2>
-              <div className="flex items-center gap-6 bg-gray-50 dark:bg-[#0a0a0a] p-4 rounded-2xl border border-gray-100 dark:border-white/5">
-                <div className="w-24 h-24 rounded-full bg-white dark:bg-[#1d1d1f] border-2 border-dashed border-gray-300 dark:border-white/20 flex items-center justify-center overflow-hidden relative shadow-sm">
+              <div className="flex flex-col sm:flex-row items-center gap-6 bg-gray-50 dark:bg-[#0a0a0a] p-4 rounded-2xl border border-gray-100 dark:border-white/5">
+                <div className="w-24 h-24 rounded-full bg-white dark:bg-[#1d1d1f] border-2 border-dashed border-gray-300 dark:border-white/20 flex items-center justify-center overflow-hidden relative shadow-sm shrink-0">
                   {photo ? (
                     <img src={photo} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
@@ -226,7 +226,7 @@ export default function CVBuilder() {
                   )}
                   <input type="file" accept="image/*" onChange={handlePhotoUpload} className="absolute inset-0 opacity-0 cursor-pointer" />
                 </div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">
+                <div className="text-sm text-gray-500 dark:text-gray-400 text-center sm:text-left">
                   <p className="font-medium text-gray-900 dark:text-gray-200 mb-1">Rasmni yuklash uchun ustiga bosing</p>
                   <p>Kvadrat formatdagi rasm tavsiya etiladi (1:1).</p>
                   {photo && <button onClick={() => setPhoto(null)} className="text-red-500 mt-2 text-xs font-medium hover:underline">Rasmni o'chirish</button>}
@@ -294,7 +294,7 @@ export default function CVBuilder() {
                       exit={{ opacity: 0, height: 0 }}
                       className="p-5 bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl border border-gray-200 dark:border-white/10 relative group"
                     >
-                      <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute top-4 right-4 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
                         <DeleteButton 
                           onConfirm={() => removeExperience(exp.id)} 
                           title="Tajribani o'chirish" 
@@ -302,7 +302,7 @@ export default function CVBuilder() {
                           className="text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1.5 rounded-lg transition-colors"
                         />
                       </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-0 md:pr-8">
                         <div>
                           <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">Lavozim</label>
                           <input type="text" value={exp.role} onChange={e => updateExperience(exp.id, 'role', e.target.value)} className="w-full bg-white dark:bg-[#1d1d1f] border border-gray-200 dark:border-white/10 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Frontend Dasturchi" />
@@ -347,7 +347,7 @@ export default function CVBuilder() {
                       exit={{ opacity: 0, height: 0 }}
                       className="p-5 bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl border border-gray-200 dark:border-white/10 relative group"
                     >
-                      <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute top-4 right-4 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
                         <DeleteButton 
                           onConfirm={() => removeEducation(edu.id)} 
                           title="Ta'limni o'chirish" 
@@ -355,7 +355,7 @@ export default function CVBuilder() {
                           className="text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1.5 rounded-lg transition-colors"
                         />
                       </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-0 md:pr-8">
                         <div>
                           <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">Daraja / Yo'nalish</label>
                           <input type="text" value={edu.degree} onChange={e => updateEducation(edu.id, 'degree', e.target.value)} className="w-full bg-white dark:bg-[#1d1d1f] border border-gray-200 dark:border-white/10 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Bakalavr" />
@@ -387,7 +387,7 @@ export default function CVBuilder() {
           </div>
 
           {/* Live Preview (Right Side) */}
-          <div className="bg-gray-200 dark:bg-gray-800 rounded-3xl p-4 md:p-8 flex justify-center overflow-x-auto h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar relative">
+          <div className="bg-gray-200 dark:bg-gray-800 rounded-3xl p-4 md:p-8 flex justify-center overflow-x-auto h-[500px] lg:h-[calc(100vh-8rem)] overflow-y-auto custom-scrollbar relative order-1 lg:order-2">
             <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
               <div className="bg-black/50 text-white text-xs px-3 py-1.5 rounded-full backdrop-blur-sm font-medium">
                 Jonli Ko'rinish

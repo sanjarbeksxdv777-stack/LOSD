@@ -99,58 +99,54 @@ const Dashboard = () => {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h2 className="text-3xl font-bold text-[#1d1d1f]">Google Analytics (Ko'rinish)</h2>
-          <p className="text-[#86868b] mt-1">Saytingizning so'nggi 7 kundagi statistikasi (Real vaqt)</p>
+          <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Dashboard</h2>
+          <p className="text-gray-500 mt-2 font-medium">Sayt statistikasini kuzatib boring</p>
         </div>
-        <Link 
-          to="/" 
-          className="flex items-center gap-2 px-6 py-3 bg-[#1d1d1f] text-white rounded-full font-medium hover:bg-gray-800 transition-all shadow-md hover:shadow-lg"
-        >
-          <Globe size={18} />
-          Saytga qaytish
-        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
-              <Eye size={24} />
+        <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl -mr-16 -mt-16 transition-all group-hover:bg-blue-500/20"></div>
+          <div className="flex items-center gap-4 mb-4 relative z-10">
+            <div className="w-14 h-14 bg-blue-50 dark:bg-blue-500/20 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400">
+              <Eye size={28} />
             </div>
             <div>
-              <p className="text-sm text-[#86868b] font-medium">Umumiy ko'rishlar</p>
-              <h3 className="text-2xl font-bold text-[#1d1d1f]">{totals.views}</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">Ko'rishlar</p>
+              <h3 className="text-3xl font-black text-[#1d1d1f] dark:text-white">{totals.views}</h3>
             </div>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600">
-              <Users size={24} />
+        <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl -mr-16 -mt-16 transition-all group-hover:bg-purple-500/20"></div>
+          <div className="flex items-center gap-4 mb-4 relative z-10">
+            <div className="w-14 h-14 bg-purple-50 dark:bg-purple-500/20 rounded-2xl flex items-center justify-center text-purple-600 dark:text-purple-400">
+              <Users size={28} />
             </div>
             <div>
-              <p className="text-sm text-[#86868b] font-medium">Noyob tashrifchilar</p>
-              <h3 className="text-2xl font-bold text-[#1d1d1f]">{totals.visitors}</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">Tashrifchilar</p>
+              <h3 className="text-3xl font-black text-[#1d1d1f] dark:text-white">{totals.visitors}</h3>
             </div>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600">
-              <BarChart3 size={24} />
+        <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl -mr-16 -mt-16 transition-all group-hover:bg-orange-500/20"></div>
+          <div className="flex items-center gap-4 mb-4 relative z-10">
+            <div className="w-14 h-14 bg-orange-50 dark:bg-orange-500/20 rounded-2xl flex items-center justify-center text-orange-600 dark:text-orange-400">
+              <BarChart3 size={28} />
             </div>
             <div>
-              <p className="text-sm text-[#86868b] font-medium">O'rtacha vaqt</p>
-              <h3 className="text-2xl font-bold text-[#1d1d1f]">--</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">O'rtacha vaqt</p>
+              <h3 className="text-3xl font-black text-[#1d1d1f] dark:text-white">--</h3>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
-        <h3 className="text-xl font-bold text-[#1d1d1f] mb-8">Tashriflar grafigi</h3>
+      <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20">
+        <h3 className="text-xl font-bold text-[#1d1d1f] dark:text-white mb-8">Tashriflar statistikasi</h3>
         <div className="w-full h-[400px]">
           {loading ? (
             <div className="w-full h-full flex items-center justify-center text-gray-400">Yuklanmoqda...</div>
@@ -171,9 +167,9 @@ const Dashboard = () => {
                 </defs>
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#86868b' }} dy={10} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#86868b' }} dx={-10} />
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" strokeOpacity={0.1} />
                 <Tooltip 
-                  contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}
+                  contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', backgroundColor: '#fff' }}
                   cursor={{ stroke: '#cbd5e1', strokeWidth: 1, strokeDasharray: '5 5' }}
                 />
                 <Area type="monotone" dataKey="views" stroke="#3b82f6" strokeWidth={3} fillOpacity={1} fill="url(#colorViews)" />
@@ -295,12 +291,12 @@ const ProjectsManager = () => {
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold text-[#1d1d1f]">Loyihalar</h2>
-          <p className="text-[#86868b] mt-1">Portfoliodagi loyihalarni boshqarish</p>
+          <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Loyihalar</h2>
+          <p className="text-gray-500 mt-2 font-medium">Portfoliodagi loyihalarni boshqarish</p>
         </div>
         <button 
           onClick={() => setIsAdding(!isAdding)}
-          className="bg-[#1d1d1f] text-white px-6 py-3 rounded-full font-medium flex items-center gap-2 hover:bg-black transition-colors"
+          className="bg-[#1d1d1f] dark:bg-white text-white dark:text-black px-6 py-3 rounded-full font-bold flex items-center gap-2 hover:opacity-90 transition-opacity shadow-lg shadow-black/10"
         >
           {isAdding ? 'Bekor qilish' : <><Plus size={20} /> Yangi qo'shish</>}
         </button>
@@ -310,36 +306,36 @@ const ProjectsManager = () => {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm"
+          className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20"
         >
-          <h3 className="text-xl font-bold mb-6">Yangi loyiha qo'shish</h3>
+          <h3 className="text-2xl font-bold mb-8 text-[#1d1d1f] dark:text-white">Yangi loyiha qo'shish</h3>
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Sarlavha</label>
-              <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Loyiha nomi" />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Sarlavha</label>
+              <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="Loyiha nomi" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Kategoriya (Tag)</label>
-              <input required type="text" value={formData.tag} onChange={e => setFormData({...formData, tag: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masalan: Web Ilova" />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Kategoriya (Tag)</label>
+              <input required type="text" value={formData.tag} onChange={e => setFormData({...formData, tag: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="Masalan: Web Ilova" />
             </div>
             <div className="md:col-span-1">
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Havola (Link)</label>
-              <input type="url" value={formData.link} onChange={e => setFormData({...formData, link: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://..." />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Havola (Link)</label>
+              <input type="url" value={formData.link} onChange={e => setFormData({...formData, link: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="https://..." />
             </div>
             <div className="md:col-span-1">
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">GitHub Kodi (Link)</label>
-              <input type="url" value={formData.githubUrl} onChange={e => setFormData({...formData, githubUrl: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://github.com/..." />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">GitHub Kodi (Link)</label>
+              <input type="url" value={formData.githubUrl} onChange={e => setFormData({...formData, githubUrl: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="https://github.com/..." />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Qisqacha ta'rif</label>
-              <textarea required value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" rows={3} placeholder="Loyiha haqida qisqacha ma'lumot..."></textarea>
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Qisqacha ta'rif</label>
+              <textarea required value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" rows={3} placeholder="Loyiha haqida qisqacha ma'lumot..."></textarea>
             </div>
             
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Loyiha rasmi</label>
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Loyiha rasmi</label>
               <div 
                 onClick={() => !isUploading && fileInputRef.current?.click()}
-                className={`w-full border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all ${formData.image ? 'border-blue-500 bg-blue-50/50' : 'border-gray-300 hover:border-blue-500 hover:bg-gray-50'} ${isUploading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                className={`w-full border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-all ${formData.image ? 'border-blue-500 bg-blue-50/10' : 'border-gray-300 dark:border-white/20 hover:border-blue-500 hover:bg-gray-50 dark:hover:bg-white/5'} ${isUploading ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 <input 
                   type="file" 
@@ -350,25 +346,25 @@ const ProjectsManager = () => {
                 />
                 
                 {formData.image ? (
-                  <div className="relative w-full max-w-md mx-auto h-48 rounded-xl overflow-hidden">
+                  <div className="relative w-full max-w-md mx-auto h-64 rounded-xl overflow-hidden shadow-2xl">
                     <img src={formData.image} alt="Preview" className="w-full h-full object-cover" />
                     <button 
                       type="button"
                       onClick={(e) => { e.stopPropagation(); setFormData({...formData, image: ''}); }}
-                      className="absolute top-2 right-2 w-8 h-8 bg-black/50 text-white rounded-full flex items-center justify-center hover:bg-red-500 transition-colors"
+                      className="absolute top-4 right-4 w-10 h-10 bg-black/50 backdrop-blur-md text-white rounded-full flex items-center justify-center hover:bg-red-500 transition-colors"
                     >
-                      <X size={16} />
+                      <X size={18} />
                     </button>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center py-4">
-                    <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mb-4">
-                      {isUploading ? <UploadCloud className="animate-bounce" size={32} /> : <ImageIcon size={32} />}
+                    <div className="w-20 h-20 bg-blue-50 dark:bg-blue-500/20 text-blue-500 rounded-3xl flex items-center justify-center mb-6">
+                      {isUploading ? <UploadCloud className="animate-bounce" size={40} /> : <ImageIcon size={40} />}
                     </div>
-                    <p className="text-[#1d1d1f] font-medium mb-1">
+                    <p className="text-[#1d1d1f] dark:text-white font-bold text-lg mb-2">
                       {isUploading ? 'Rasm yuklanmoqda...' : 'Rasmni yuklash uchun bosing'}
                     </p>
-                    <p className="text-sm text-[#86868b]">PNG, JPG yoki WEBP (Max: 5MB)</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">PNG, JPG yoki WEBP (Max: 5MB)</p>
                   </div>
                 )}
               </div>
@@ -378,7 +374,7 @@ const ProjectsManager = () => {
               <button 
                 type="submit" 
                 disabled={isUploading || !formData.image}
-                className="bg-blue-600 text-white px-8 py-4 rounded-xl font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed w-full md:w-auto"
+                className="bg-blue-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed w-full md:w-auto shadow-lg shadow-blue-500/30"
               >
                 Saqlash va Nashr etish
               </button>
@@ -387,36 +383,37 @@ const ProjectsManager = () => {
         </motion.div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
         {loading ? (
-          <div className="col-span-full text-center py-12 text-gray-500">Yuklanmoqda...</div>
+          <div className="col-span-full text-center py-20 text-gray-500">Yuklanmoqda...</div>
         ) : projects.length === 0 ? (
-          <div className="col-span-full text-center py-12 bg-white rounded-[2rem] border border-gray-100">
-            <FolderKanban className="mx-auto text-gray-300 mb-4" size={48} />
-            <p className="text-gray-500 font-medium">Hali loyihalar qo'shilmagan.</p>
+          <div className="col-span-full text-center py-20 bg-white dark:bg-[#1d1d1f] rounded-[2rem] border border-gray-100 dark:border-white/10">
+            <FolderKanban className="mx-auto text-gray-300 dark:text-gray-600 mb-6" size={64} />
+            <p className="text-gray-500 dark:text-gray-400 font-medium text-lg">Hali loyihalar qo'shilmagan.</p>
           </div>
         ) : projects.map((project) => (
-          <div key={project.id} className="bg-white rounded-[2rem] overflow-hidden border border-gray-100 shadow-sm group">
-            <div className="h-48 overflow-hidden relative">
-              <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute top-4 right-4 flex gap-2">
+          <div key={project.id} className="bg-white dark:bg-[#1d1d1f] rounded-[2rem] overflow-hidden border border-gray-100 dark:border-white/10 shadow-lg shadow-black/5 group hover:-translate-y-2 transition-transform duration-300">
+            <div className="h-64 overflow-hidden relative">
+              <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
                 <DeleteButton 
                   onConfirm={() => handleDelete(project.id)} 
                   title="Loyihani o'chirish" 
                   message="Haqiqatan ham bu loyihani o'chirmoqchimisiz? Bu amalni ortga qaytarib bo'lmaydi."
-                  className="w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-red-500 hover:bg-red-500 hover:text-white transition-colors shadow-sm"
+                  className="w-12 h-12 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-red-500 hover:bg-red-500 hover:text-white transition-colors shadow-lg"
                 >
-                  <Trash2 size={18} />
+                  <Trash2 size={20} />
                 </DeleteButton>
               </div>
             </div>
-            <div className="p-6">
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-600 block">{project.tag}</span>
-                {project.githubUrl && <Github size={16} className="text-gray-400" />}
+            <div className="p-8">
+              <div className="flex justify-between items-center mb-4">
+                <span className="text-xs font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 block bg-blue-50 dark:bg-blue-500/10 px-3 py-1 rounded-full">{project.tag}</span>
+                {project.githubUrl && <Github size={20} className="text-gray-400 hover:text-[#1d1d1f] dark:hover:text-white transition-colors" />}
               </div>
-              <h3 className="text-xl font-bold text-[#1d1d1f] mb-2">{project.title}</h3>
-              <p className="text-[#86868b] text-sm line-clamp-2">{project.desc}</p>
+              <h3 className="text-2xl font-bold text-[#1d1d1f] dark:text-white mb-3">{project.title}</h3>
+              <p className="text-gray-500 dark:text-gray-400 text-sm line-clamp-3 leading-relaxed">{project.desc}</p>
             </div>
           </div>
         ))}
@@ -460,30 +457,30 @@ const ExperienceManager = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-bold text-[#1d1d1f]">Tajriba</h2>
-        <p className="text-[#86868b] mt-1">Ish tajribasi va faoliyat</p>
+        <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Tajriba</h2>
+        <p className="text-gray-500 mt-2 font-medium">Ish tajribasi va faoliyat</p>
       </div>
 
-      <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
-        <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20">
+        <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Lavozim</label>
-            <input required type="text" value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Frontend Developer" />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Lavozim</label>
+            <input required type="text" value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="Frontend Developer" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Kompaniya</label>
-            <input required type="text" value={formData.company} onChange={e => setFormData({...formData, company: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Google Inc." />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Kompaniya</label>
+            <input required type="text" value={formData.company} onChange={e => setFormData({...formData, company: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="Google Inc." />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Yil</label>
-            <input required type="text" value={formData.year} onChange={e => setFormData({...formData, year: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="2022 - 2024" />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Yil</label>
+            <input required type="text" value={formData.year} onChange={e => setFormData({...formData, year: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="2022 - 2024" />
           </div>
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Ta'rif</label>
-            <textarea required value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" rows={3} placeholder="Nimalar qildingiz..."></textarea>
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Ta'rif</label>
+            <textarea required value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" rows={3} placeholder="Nimalar qildingiz..."></textarea>
           </div>
           <div className="md:col-span-2">
-            <button type="submit" className="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors w-full md:w-auto">
+            <button type="submit" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors w-full md:w-auto shadow-lg shadow-blue-500/30">
               Tajriba qo'shish
             </button>
           </div>
@@ -491,17 +488,17 @@ const ExperienceManager = () => {
 
         <div className="space-y-4">
           {experiences.map(exp => (
-            <div key={exp.id} className="flex justify-between items-start bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <div key={exp.id} className="flex justify-between items-start bg-gray-50 dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/5 group hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
               <div>
-                <p className="font-bold text-[#1d1d1f]">{exp.role} <span className="text-blue-600 ml-2">{exp.year}</span></p>
-                <p className="text-sm text-gray-600 font-medium mb-1">{exp.company}</p>
-                <p className="text-sm text-gray-500">{exp.desc}</p>
+                <p className="text-xl font-bold text-[#1d1d1f] dark:text-white mb-1">{exp.role} <span className="text-blue-600 dark:text-blue-400 ml-2 text-base font-medium bg-blue-50 dark:bg-blue-500/10 px-3 py-1 rounded-full">{exp.year}</span></p>
+                <p className="text-base text-gray-600 dark:text-gray-300 font-medium mb-2">{exp.company}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl">{exp.desc}</p>
               </div>
               <DeleteButton 
                 onConfirm={() => handleDelete(exp.id)} 
                 title="Tajribani o'chirish" 
                 message="Haqiqatan ham bu tajribani o'chirmoqchimisiz?"
-                className="text-red-500 hover:bg-red-50 p-2 rounded-full transition-colors"
+                className="text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 p-3 rounded-xl transition-all opacity-0 group-hover:opacity-100"
               />
             </div>
           ))}
@@ -546,30 +543,30 @@ const EducationManager = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-bold text-[#1d1d1f]">Ta'lim</h2>
-        <p className="text-[#86868b] mt-1">O'qish joylari va darajalar</p>
+        <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Ta'lim</h2>
+        <p className="text-gray-500 mt-2 font-medium">O'qish joylari va darajalar</p>
       </div>
 
-      <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
-        <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20">
+        <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Daraja / Yo'nalish</label>
-            <input required type="text" value={formData.degree} onChange={e => setFormData({...formData, degree: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Bakalavr..." />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Daraja / Yo'nalish</label>
+            <input required type="text" value={formData.degree} onChange={e => setFormData({...formData, degree: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="Bakalavr..." />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Muassasa</label>
-            <input required type="text" value={formData.institution} onChange={e => setFormData({...formData, institution: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="TATU..." />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Muassasa</label>
+            <input required type="text" value={formData.institution} onChange={e => setFormData({...formData, institution: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="TATU..." />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Yil</label>
-            <input required type="text" value={formData.year} onChange={e => setFormData({...formData, year: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="2018 - 2022" />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Yil</label>
+            <input required type="text" value={formData.year} onChange={e => setFormData({...formData, year: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="2018 - 2022" />
           </div>
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Ta'rif</label>
-            <textarea required value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" rows={3} placeholder="Qo'shimcha ma'lumot..."></textarea>
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Ta'rif</label>
+            <textarea required value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" rows={3} placeholder="Qo'shimcha ma'lumot..."></textarea>
           </div>
           <div className="md:col-span-2">
-            <button type="submit" className="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors w-full md:w-auto">
+            <button type="submit" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors w-full md:w-auto shadow-lg shadow-blue-500/30">
               Ta'lim qo'shish
             </button>
           </div>
@@ -577,17 +574,17 @@ const EducationManager = () => {
 
         <div className="space-y-4">
           {education.map(edu => (
-            <div key={edu.id} className="flex justify-between items-start bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <div key={edu.id} className="flex justify-between items-start bg-gray-50 dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/5 group hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
               <div>
-                <p className="font-bold text-[#1d1d1f]">{edu.degree} <span className="text-blue-600 ml-2">{edu.year}</span></p>
-                <p className="text-sm text-gray-600 font-medium mb-1">{edu.institution}</p>
-                <p className="text-sm text-gray-500">{edu.desc}</p>
+                <p className="text-xl font-bold text-[#1d1d1f] dark:text-white mb-1">{edu.degree} <span className="text-blue-600 dark:text-blue-400 ml-2 text-base font-medium bg-blue-50 dark:bg-blue-500/10 px-3 py-1 rounded-full">{edu.year}</span></p>
+                <p className="text-base text-gray-600 dark:text-gray-300 font-medium mb-2">{edu.institution}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl">{edu.desc}</p>
               </div>
               <DeleteButton 
                 onConfirm={() => handleDelete(edu.id)} 
                 title="Ta'limni o'chirish" 
                 message="Haqiqatan ham bu ta'limni o'chirmoqchimisiz?"
-                className="text-red-500 hover:bg-red-50 p-2 rounded-full transition-colors"
+                className="text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 p-3 rounded-xl transition-all opacity-0 group-hover:opacity-100"
               />
             </div>
           ))}
@@ -634,37 +631,42 @@ const SkillsManager = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-bold text-[#1d1d1f]">Ko'nikmalar</h2>
-        <p className="text-[#86868b] mt-1">Dasturlash tillari va texnologiyalar</p>
+        <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Ko'nikmalar</h2>
+        <p className="text-gray-500 mt-2 font-medium">Dasturlash tillari va texnologiyalar</p>
       </div>
 
-      <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
-        <form onSubmit={handleAdd} className="flex flex-col md:flex-row gap-4 items-end mb-8">
+      <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20">
+        <form onSubmit={handleAdd} className="flex flex-col md:flex-row gap-6 items-end mb-12">
           <div className="flex-1 w-full">
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Nomi</label>
-            <input required type="text" value={name} onChange={e => setName(e.target.value)} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="React, Node.js..." />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Nomi</label>
+            <input required type="text" value={name} onChange={e => setName(e.target.value)} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="React, Node.js..." />
           </div>
-          <div className="w-full md:w-32">
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Daraja (%)</label>
-            <input required type="number" min="0" max="100" value={level} onChange={e => setLevel(e.target.value)} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div className="w-full md:w-48">
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Daraja (%)</label>
+            <input required type="number" min="0" max="100" value={level} onChange={e => setLevel(e.target.value)} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" />
           </div>
-          <button type="submit" className="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors w-full md:w-auto h-[50px]">
+          <button type="submit" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors w-full md:w-auto h-[58px] shadow-lg shadow-blue-500/30">
             Qo'shish
           </button>
         </form>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skills.map(s => (
-            <div key={s.id} className="flex justify-between items-center bg-gray-50 p-4 rounded-xl border border-gray-100">
-              <div>
-                <p className="font-bold text-[#1d1d1f]">{s.name}</p>
-                <p className="text-sm text-gray-500">{s.level}%</p>
+            <div key={s.id} className="flex justify-between items-center bg-gray-50 dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/5 group hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
+              <div className="flex-1">
+                <div className="flex justify-between items-center mb-2">
+                  <p className="font-bold text-[#1d1d1f] dark:text-white text-lg">{s.name}</p>
+                  <span className="text-sm font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 px-2 py-1 rounded-lg">{s.level}%</span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-white/10 rounded-full h-2 overflow-hidden">
+                  <div className="bg-blue-600 h-full rounded-full transition-all duration-500" style={{ width: `${s.level}%` }}></div>
+                </div>
               </div>
               <DeleteButton 
                 onConfirm={() => handleDelete(s.id)} 
                 title="Ko'nikmani o'chirish" 
                 message="Haqiqatan ham bu ko'nikmani o'chirmoqchimisiz?"
-                className="text-red-500 hover:bg-red-50 p-2 rounded-full transition-colors"
+                className="text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 p-3 rounded-xl transition-all opacity-0 group-hover:opacity-100 ml-4"
               />
             </div>
           ))}
@@ -709,47 +711,48 @@ const CertificatesManager = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-bold text-[#1d1d1f]">Sertifikatlar</h2>
-        <p className="text-[#86868b] mt-1">Yutuqlar va sertifikatlar</p>
+        <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Sertifikatlar</h2>
+        <p className="text-gray-500 mt-2 font-medium">Yutuqlar va sertifikatlar</p>
       </div>
 
-      <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
-        <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20">
+        <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Nomi</label>
-            <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="AWS Certified..." />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Nomi</label>
+            <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="AWS Certified..." />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Tashkilot</label>
-            <input required type="text" value={formData.issuer} onChange={e => setFormData({...formData, issuer: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Amazon..." />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Tashkilot</label>
+            <input required type="text" value={formData.issuer} onChange={e => setFormData({...formData, issuer: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="Amazon..." />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Yil</label>
-            <input required type="text" value={formData.year} onChange={e => setFormData({...formData, year: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="2024" />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Yil</label>
+            <input required type="text" value={formData.year} onChange={e => setFormData({...formData, year: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="2024" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Havola (ixtiyoriy)</label>
-            <input type="url" value={formData.link} onChange={e => setFormData({...formData, link: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://..." />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Havola (ixtiyoriy)</label>
+            <input type="url" value={formData.link} onChange={e => setFormData({...formData, link: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="https://..." />
           </div>
           <div className="md:col-span-2">
-            <button type="submit" className="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors w-full md:w-auto">
+            <button type="submit" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors w-full md:w-auto shadow-lg shadow-blue-500/30">
               Sertifikat qo'shish
             </button>
           </div>
         </form>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {certs.map(c => (
-            <div key={c.id} className="flex justify-between items-center bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <div key={c.id} className="flex justify-between items-center bg-gray-50 dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/5 group hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
               <div>
-                <p className="font-bold text-[#1d1d1f]">{c.title}</p>
-                <p className="text-sm text-gray-500">{c.issuer} • {c.year}</p>
+                <p className="text-xl font-bold text-[#1d1d1f] dark:text-white mb-1">{c.title}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{c.issuer} • {c.year}</p>
+                {c.link && <a href={c.link} target="_blank" rel="noreferrer" className="text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mt-2 inline-block hover:underline">Sertifikatni ko'rish</a>}
               </div>
               <DeleteButton 
                 onConfirm={() => handleDelete(c.id)} 
                 title="Sertifikatni o'chirish" 
                 message="Haqiqatan ham bu sertifikatni o'chirmoqchimisiz?"
-                className="text-red-500 hover:bg-red-50 p-2 rounded-full transition-colors"
+                className="text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 p-3 rounded-xl transition-all opacity-0 group-hover:opacity-100"
               />
             </div>
           ))}
@@ -794,19 +797,19 @@ const ServicesManager = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-bold text-[#1d1d1f]">Xizmatlar</h2>
-        <p className="text-[#86868b] mt-1">Taklif etiladigan xizmatlar</p>
+        <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Xizmatlar</h2>
+        <p className="text-gray-500 mt-2 font-medium">Taklif etiladigan xizmatlar</p>
       </div>
 
-      <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
-        <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20">
+        <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Nomi</label>
-            <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Web Dasturlash" />
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Nomi</label>
+            <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="Web Dasturlash" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Ikonka</label>
-            <select value={formData.icon} onChange={e => setFormData({...formData, icon: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Ikonka</label>
+            <select value={formData.icon} onChange={e => setFormData({...formData, icon: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium">
               <option value="Code">Code</option>
               <option value="MonitorSmartphone">Monitor & Smartphone</option>
               <option value="Server">Server</option>
@@ -814,28 +817,28 @@ const ServicesManager = () => {
             </select>
           </div>
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Ta'rif</label>
-            <textarea required value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" rows={3} placeholder="Xizmat haqida ma'lumot..."></textarea>
+            <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Ta'rif</label>
+            <textarea required value={formData.desc} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" rows={3} placeholder="Xizmat haqida ma'lumot..."></textarea>
           </div>
           <div className="md:col-span-2">
-            <button type="submit" className="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors w-full md:w-auto">
+            <button type="submit" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors w-full md:w-auto shadow-lg shadow-blue-500/30">
               Xizmat qo'shish
             </button>
           </div>
         </form>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {services.map(s => (
-            <div key={s.id} className="flex justify-between items-center bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <div key={s.id} className="flex justify-between items-center bg-gray-50 dark:bg-white/5 p-6 rounded-2xl border border-gray-100 dark:border-white/5 group hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
               <div>
-                <p className="font-bold text-[#1d1d1f]">{s.title}</p>
-                <p className="text-sm text-gray-500">{s.desc}</p>
+                <p className="text-xl font-bold text-[#1d1d1f] dark:text-white mb-1">{s.title}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{s.desc}</p>
               </div>
               <DeleteButton 
                 onConfirm={() => handleDelete(s.id)} 
                 title="Xizmatni o'chirish" 
                 message="Haqiqatan ham bu xizmatni o'chirmoqchimisiz?"
-                className="text-red-500 hover:bg-red-50 p-2 rounded-full transition-colors"
+                className="text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 p-3 rounded-xl transition-all opacity-0 group-hover:opacity-100"
               />
             </div>
           ))}
@@ -944,24 +947,24 @@ const SettingsManager = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-bold text-[#1d1d1f]">Sozlamalar</h2>
-        <p className="text-[#86868b] mt-1">Sayt sozlamalari va ko'rinishi</p>
+        <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Sozlamalar</h2>
+        <p className="text-gray-500 mt-2 font-medium">Sayt sozlamalari va ko'rinishi</p>
       </div>
 
-      <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
-        <div className="flex items-center gap-4 mb-6">
-          <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
-            <ImageIcon size={24} />
+      <div className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] shadow-xl shadow-black/5 border border-white/20">
+        <div className="flex items-center gap-4 mb-8">
+          <div className="w-14 h-14 bg-blue-50 dark:bg-blue-500/20 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <ImageIcon size={28} />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-[#1d1d1f]">Hero Rasmi</h3>
-            <p className="text-sm text-[#86868b]">Bosh sahifadagi asosiy rasm (ixtiyoriy)</p>
+            <h3 className="text-2xl font-bold text-[#1d1d1f] dark:text-white">Hero Rasmi</h3>
+            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">Bosh sahifadagi asosiy rasm (ixtiyoriy)</p>
           </div>
         </div>
 
         <div 
           onClick={() => !isUploading && fileInputRef.current?.click()}
-          className={`w-full max-w-xl border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all mb-12 ${heroImage ? 'border-blue-500 bg-blue-50/50' : 'border-gray-300 hover:border-blue-500 hover:bg-gray-50'} ${isUploading ? 'opacity-50 cursor-not-allowed' : ''}`}
+          className={`w-full max-w-2xl border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-all mb-12 ${heroImage ? 'border-blue-500 bg-blue-50/10' : 'border-gray-300 dark:border-white/20 hover:border-blue-500 hover:bg-gray-50 dark:hover:bg-white/5'} ${isUploading ? 'opacity-50 cursor-not-allowed' : ''}`}
         >
           <input 
             type="file" 
@@ -972,59 +975,59 @@ const SettingsManager = () => {
           />
           
           {heroImage ? (
-            <div className="relative w-full h-64 rounded-xl overflow-hidden">
+            <div className="relative w-full h-80 rounded-xl overflow-hidden shadow-2xl">
               <img src={heroImage} alt="Hero Preview" className="w-full h-full object-cover" />
               <button 
                 type="button"
                 onClick={(e) => { e.stopPropagation(); removeImage(); }}
-                className="absolute top-2 right-2 w-8 h-8 bg-black/50 text-white rounded-full flex items-center justify-center hover:bg-red-500 transition-colors"
+                className="absolute top-4 right-4 w-10 h-10 bg-black/50 backdrop-blur-md text-white rounded-full flex items-center justify-center hover:bg-red-500 transition-colors"
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-8">
-              <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mb-4">
-                {isUploading ? <UploadCloud className="animate-bounce" size={32} /> : <ImageIcon size={32} />}
+              <div className="w-20 h-20 bg-blue-50 dark:bg-blue-500/20 text-blue-500 rounded-3xl flex items-center justify-center mb-6">
+                {isUploading ? <UploadCloud className="animate-bounce" size={40} /> : <ImageIcon size={40} />}
               </div>
-              <p className="text-[#1d1d1f] font-medium mb-1">
+              <p className="text-[#1d1d1f] dark:text-white font-bold text-lg mb-2">
                 {isUploading ? 'Rasm yuklanmoqda...' : 'Rasmni yuklash uchun bosing'}
               </p>
-              <p className="text-sm text-[#86868b]">PNG, JPG yoki WEBP (Max: 5MB)</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">PNG, JPG yoki WEBP (Max: 5MB)</p>
             </div>
           )}
         </div>
 
-        <div className="border-t border-gray-100 pt-8">
-          <h3 className="text-xl font-bold text-[#1d1d1f] mb-6">Ijtimoiy tarmoqlar va Havolalar</h3>
-          <form onSubmit={handleSaveSocials} className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+        <div className="border-t border-gray-100 dark:border-white/10 pt-12">
+          <h3 className="text-2xl font-bold text-[#1d1d1f] dark:text-white mb-8">Ijtimoiy tarmoqlar va Havolalar</h3>
+          <form onSubmit={handleSaveSocials} className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl">
             <div>
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Email</label>
-              <input type="email" value={socials.email} onChange={e => setSocials({...socials, email: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="hello@misol.uz" />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Email</label>
+              <input type="email" value={socials.email} onChange={e => setSocials({...socials, email: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="hello@misol.uz" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Rezyume (PDF Link)</label>
-              <input type="url" value={socials.resume} onChange={e => setSocials({...socials, resume: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://..." />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Rezyume (PDF Link)</label>
+              <input type="url" value={socials.resume} onChange={e => setSocials({...socials, resume: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="https://..." />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">GitHub</label>
-              <input type="url" value={socials.github} onChange={e => setSocials({...socials, github: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://github.com/..." />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">GitHub</label>
+              <input type="url" value={socials.github} onChange={e => setSocials({...socials, github: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="https://github.com/..." />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">LinkedIn</label>
-              <input type="url" value={socials.linkedin} onChange={e => setSocials({...socials, linkedin: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://linkedin.com/in/..." />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">LinkedIn</label>
+              <input type="url" value={socials.linkedin} onChange={e => setSocials({...socials, linkedin: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="https://linkedin.com/in/..." />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Telegram</label>
-              <input type="url" value={socials.telegram} onChange={e => setSocials({...socials, telegram: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://t.me/..." />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Telegram</label>
+              <input type="url" value={socials.telegram} onChange={e => setSocials({...socials, telegram: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="https://t.me/..." />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#1d1d1f] mb-2">Instagram</label>
-              <input type="url" value={socials.instagram} onChange={e => setSocials({...socials, instagram: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://instagram.com/..." />
+              <label className="block text-sm font-bold text-[#1d1d1f] dark:text-gray-300 mb-2 uppercase tracking-wider">Instagram</label>
+              <input type="url" value={socials.instagram} onChange={e => setSocials({...socials, instagram: e.target.value})} className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl py-4 px-5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-[#1d1d1f] dark:text-white font-medium" placeholder="https://instagram.com/..." />
             </div>
-            <div className="md:col-span-2">
-              <button type="submit" disabled={isSavingSocials} className="bg-[#1d1d1f] text-white px-8 py-3 rounded-xl font-medium hover:bg-black transition-colors disabled:opacity-50">
-                {isSavingSocials ? 'Saqlanmoqda...' : 'Saqlash'}
+            <div className="md:col-span-2 mt-4">
+              <button type="submit" disabled={isSavingSocials} className="bg-blue-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors disabled:opacity-50 shadow-lg shadow-blue-500/30 w-full md:w-auto">
+                {isSavingSocials ? 'Saqlanmoqda...' : 'O\'zgarishlarni saqlash'}
               </button>
             </div>
           </form>
@@ -1069,35 +1072,35 @@ const MessagesManager = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-bold text-[#1d1d1f]">Xabarlar</h2>
-        <p className="text-[#86868b] mt-1">Portfoliodan kelgan xabarlar</p>
+        <h2 className="text-4xl font-black tracking-tight text-[#1d1d1f] dark:text-white">Xabarlar</h2>
+        <p className="text-gray-500 mt-2 font-medium">Portfoliodan kelgan xabarlar</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-6">
         {loading ? (
-          <div className="text-center py-12 text-gray-500">Yuklanmoqda...</div>
+          <div className="text-center py-20 text-gray-500">Yuklanmoqda...</div>
         ) : messages.length === 0 ? (
-          <div className="text-center py-12 bg-white rounded-[2rem] border border-gray-100">
-            <MessageSquare className="mx-auto text-gray-300 mb-4" size={48} />
-            <p className="text-gray-500 font-medium">Hali xabarlar yo'q.</p>
+          <div className="text-center py-20 bg-white dark:bg-[#1d1d1f] rounded-[2rem] border border-gray-100 dark:border-white/10">
+            <MessageSquare className="mx-auto text-gray-300 dark:text-gray-600 mb-6" size={64} />
+            <p className="text-gray-500 dark:text-gray-400 font-medium text-lg">Hali xabarlar yo'q.</p>
           </div>
         ) : messages.map((msg) => (
-          <div key={msg.id} className="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col md:flex-row gap-6 justify-between items-start">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <h3 className="text-lg font-bold text-[#1d1d1f]">{msg.name}</h3>
-                <span className="text-sm text-gray-400 bg-gray-50 px-3 py-1 rounded-full">{new Date(msg.createdAt).toLocaleString('uz-UZ')}</span>
+          <div key={msg.id} className="bg-white dark:bg-[#1d1d1f] p-8 rounded-[2rem] border border-gray-100 dark:border-white/10 shadow-lg shadow-black/5 flex flex-col md:flex-row gap-8 justify-between items-start group hover:-translate-y-1 transition-transform duration-300">
+            <div className="flex-1">
+              <div className="flex items-center gap-4 mb-4">
+                <h3 className="text-xl font-bold text-[#1d1d1f] dark:text-white">{msg.name}</h3>
+                <span className="text-xs font-bold text-gray-400 bg-gray-100 dark:bg-white/10 px-3 py-1 rounded-full uppercase tracking-wider">{new Date(msg.createdAt).toLocaleString('uz-UZ')}</span>
               </div>
-              <a href={`mailto:${msg.email}`} className="text-blue-600 text-sm font-medium mb-4 inline-block hover:underline">{msg.email}</a>
-              <p className="text-[#1d1d1f] bg-gray-50 p-4 rounded-2xl">{msg.message}</p>
+              <a href={`mailto:${msg.email}`} className="text-blue-600 dark:text-blue-400 text-sm font-bold mb-6 inline-block hover:underline">{msg.email}</a>
+              <p className="text-[#1d1d1f] dark:text-gray-300 bg-gray-50 dark:bg-white/5 p-6 rounded-2xl leading-relaxed">{msg.message}</p>
             </div>
             <DeleteButton 
               onConfirm={() => handleDelete(msg.id)} 
               title="Xabarni o'chirish" 
               message="Haqiqatan ham bu xabarni o'chirmoqchimisiz?"
-              className="w-10 h-10 shrink-0 bg-red-50 text-red-500 rounded-full flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors"
+              className="w-12 h-12 shrink-0 bg-gray-50 dark:bg-white/5 text-gray-400 rounded-full flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors"
             >
-              <Trash2 size={18} />
+              <Trash2 size={20} />
             </DeleteButton>
           </div>
         ))}
@@ -1145,63 +1148,71 @@ export default function Admin() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#fbfbfd] flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#f2f2f7] dark:bg-[#000000] flex flex-col md:flex-row font-sans transition-colors duration-300">
       {/* Sidebar */}
-      <aside className="w-full md:w-72 bg-white border-b md:border-b-0 md:border-r border-gray-100 flex flex-col md:fixed md:h-full z-20">
-        <div className="p-6 md:p-8 flex justify-between items-center md:block">
-          <div>
-            <Link to="/" className="text-2xl font-bold tracking-tight text-[#1d1d1f]">Sanjarbek<span className="text-blue-600">.</span></Link>
-            <p className="text-xs text-[#86868b] mt-1 uppercase tracking-widest font-semibold">Admin Panel</p>
-          </div>
+      <aside className="w-full md:w-80 bg-[#1d1d1f] text-white flex flex-col md:fixed md:h-[calc(100vh-2rem)] md:m-4 md:rounded-[2rem] z-50 shadow-2xl shadow-black/20 overflow-hidden relative">
+        <div className="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-overlay pointer-events-none"></div>
+        
+        <div className="p-8 pb-4 relative z-10">
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 bg-white text-black rounded-xl flex items-center justify-center font-black text-xl group-hover:scale-110 transition-transform">S</div>
+            <div>
+              <h1 className="text-xl font-bold tracking-tight">Sanjarbek.</h1>
+              <p className="text-xs text-gray-400 uppercase tracking-widest font-semibold">Admin Panel</p>
+            </div>
+          </Link>
         </div>
         
-        <nav className="flex-1 px-4 space-y-2 mt-2 md:mt-4 flex md:flex-col overflow-x-auto md:overflow-visible pb-4 md:pb-0 scrollbar-hide">
+        <nav className="flex-1 px-4 space-y-1 mt-4 overflow-y-auto scrollbar-hide relative z-10">
           {navItems.map((item) => {
             const isActive = location.pathname === item.path;
             return (
               <Link 
                 key={item.path} 
                 to={item.path}
-                className={`flex items-center gap-3 px-4 py-3.5 rounded-2xl font-medium transition-all whitespace-nowrap ${isActive ? 'bg-[#1d1d1f] text-white shadow-md' : 'text-[#86868b] hover:bg-gray-50 hover:text-[#1d1d1f]'}`}
+                className={`flex items-center gap-3 px-5 py-4 rounded-2xl font-medium transition-all group relative overflow-hidden ${isActive ? 'text-white bg-white/10 shadow-lg shadow-black/10' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
               >
-                {item.icon}
-                {item.label}
+                {isActive && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-blue-500 rounded-r-full"></div>}
+                <span className={`relative z-10 transition-transform group-hover:scale-110 ${isActive ? 'text-blue-400' : ''}`}>{item.icon}</span>
+                <span className="relative z-10">{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="p-4 flex flex-col gap-2 border-t border-gray-100">
+        <div className="p-4 mt-auto relative z-10 space-y-2">
           <Link 
             to="/"
-            className="flex items-center justify-center md:justify-start gap-3 px-4 py-3.5 w-full rounded-2xl font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 transition-all"
+            className="flex items-center gap-3 px-5 py-4 w-full rounded-2xl font-medium text-white/80 hover:bg-white/10 transition-all hover:text-white"
           >
             <Globe size={20} />
-            <span className="hidden md:inline">Saytga qaytish</span>
+            <span>Saytga qaytish</span>
           </Link>
           <button 
             onClick={handleLogout}
-            className="flex items-center justify-center md:justify-start gap-3 px-4 py-3.5 w-full rounded-2xl font-medium text-red-500 hover:bg-red-50 transition-all"
+            className="flex items-center gap-3 px-5 py-4 w-full rounded-2xl font-medium text-red-400 hover:bg-red-500/10 transition-all hover:text-red-300"
           >
             <LogOut size={20} />
-            <span className="hidden md:inline">Tizimdan chiqish</span>
+            <span>Chiqish</span>
           </button>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 md:ml-72 p-6 md:p-10">
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/projects" element={<ProjectsManager />} />
-          <Route path="/services" element={<ServicesManager />} />
-          <Route path="/experience" element={<ExperienceManager />} />
-          <Route path="/education" element={<EducationManager />} />
-          <Route path="/skills" element={<SkillsManager />} />
-          <Route path="/certs" element={<CertificatesManager />} />
-          <Route path="/messages" element={<MessagesManager />} />
-          <Route path="/settings" element={<SettingsManager />} />
-        </Routes>
+      <main className="flex-1 md:ml-[22rem] p-6 md:p-8 min-h-screen">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/projects" element={<ProjectsManager />} />
+            <Route path="/services" element={<ServicesManager />} />
+            <Route path="/experience" element={<ExperienceManager />} />
+            <Route path="/education" element={<EducationManager />} />
+            <Route path="/skills" element={<SkillsManager />} />
+            <Route path="/certs" element={<CertificatesManager />} />
+            <Route path="/messages" element={<MessagesManager />} />
+            <Route path="/settings" element={<SettingsManager />} />
+          </Routes>
+        </div>
       </main>
     </div>
   );
