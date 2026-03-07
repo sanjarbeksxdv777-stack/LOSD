@@ -938,7 +938,7 @@ const Contact = ({ settings }: { settings: any }) => {
           
           <div className="flex flex-col gap-6">
             <a href={`mailto:${settings?.email || 'hello@example.com'}`} className="text-2xl md:text-4xl font-light hover:text-blue-400 transition-colors w-max hover-trigger">
-              {settings?.email || 'hello@example.com'}
+              {settings?.email || 'sanjarbekotabekov74@gmail.com'}
             </a>
             <div className="flex gap-4 mt-4">
               {settings?.github && (
