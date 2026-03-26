@@ -302,7 +302,7 @@ const Hero = ({ settings }: { settings: any }) => {
             <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/30 to-purple-500/30 rounded-full blur-[60px] animate-pulse"></div>
             <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white/20 dark:border-white/10 shadow-2xl">
                 <img 
-                src={heroImage || "https://picsum.photos/seed/sanjarbek/800/800"} 
+                src={heroImage || ""} 
                 alt="Sanjarbek Otabekov" 
                 className="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
                 referrerPolicy="no-referrer"
